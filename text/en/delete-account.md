@@ -4,7 +4,7 @@ Silent Dungeon: Infinity Magic
 
 ## In the game
 
-Open Settings, tap **Delete account**, read what will be lost and tap Delete twice. The account is deleted at once.
+Open Settings, tap **Delete account**, read what will be lost, tap Delete, then hold the button for five seconds. The account is deleted at once.
 
 ## Without the game
 
