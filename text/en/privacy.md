@@ -10,6 +10,7 @@ You play without a name, an email address or a password. We do not know who you 
 - **A record of changes:** what was won, spent and bought, so that nothing is lost or counted twice.
 - **Purchases:** the store's transaction number, the product and the time. We never see your name, card or address.
 - **What you write to us** in the game's message form.
+- **Who you are at Game Center or Google Play Games, only if you are signed in there:** the player number Apple or Google gives us for this game, kept only as a scrambled number. With it your account is found again on a new phone or after the app was deleted. We never get your name, email address or friends. Without signing in you play as a guest.
 - **A key of your phone:** your phone makes it for this game only, with App Attest (Apple) or the key store of Android. It shows that results come from the real game and not from a script. It is not the number of your device and says nothing about you.
 - **Your internet address** is used for a moment to stop abuse. We do not store it with your account.
 

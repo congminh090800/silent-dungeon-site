@@ -39,7 +39,7 @@ CSHARP = {
     "Dungeon/StageThings.cs": ["won.IsLastOfChapter ? ChestKind.Purple : ChestKind.Blue, won.Chapter >= ChestsDoubleFrom ? 2 : 1"],
     "Collection/SpellBag.cs": ["second.Tier > first.Tier ? first : second"],
     "Fusion/FusionRules.cs": ["if (from == Tier.S && !isUnique) return new FusionOdds(from, Tier.S, 1, 0, 1, false);", "MakesUnique(Spell first, Spell second) => first.Tier == Tier.S && first.IsSameAs(second);",
-                              "if (first.IsSameAs(second) && (!isUnique || progress.HasRisen)) return new FusionOdds(from, to, 1, 0, 1, false);", "outcome == FusionOutcome.Success ? 0 : price;",
+                              "if (first.IsSameAs(second) && (!isUnique || progress.HasRisen(first))) return new FusionOdds(from, to, 1, 0, 1, false);", "outcome == FusionOutcome.Success ? 0 : price;",
                               "(step.Start + step.PerFailure * failures + LuckBonus[(int)from] * charms.Luck) * GapChance[gap]", "charms.Protects ? 0 : step.LoseBoth + GapLoseBoth[gap]",
                               "var failures = gap == 0 ? progress.Failures(from) : 0;", "gap == 0 ? Math.Max(1, step.CertainAt - failures) : 0"],
     "Fusion/FusionChoices.cs": ["UnrelatedWeight + Likeness(spell, first) + Likeness(spell, second)", "odds.Releases[random.Index(odds.Releases.Count)]",
