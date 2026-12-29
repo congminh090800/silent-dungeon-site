@@ -1,6 +1,6 @@
 # Terms of use
 
-Silent Dungeon: Infinity Magic. Valid from the release of version 1.0. Last changed on 29 December 2026.
+Silent Dungeon: Infinity Magic. Valid from the release of version 1.0. Last changed on 30 December 2026.
 
 ## Who may play
 
@@ -16,7 +16,7 @@ Gems, chests, heroes and everything else are a right to use them in this game. T
 
 ## Random items
 
-Chests, spell draws and fusions give random results. The chance of every tier, and what is promised after a number of tries, is shown in the game behind the "i" before you spend anything. Those are the chances that are used.
+Chests, spell draws and fusions give random results. The chance of every tier, and what is promised after a number of tries, is shown in the game behind the "i" before you spend anything. Those are the chances that are used. All of them are also listed on the page [Odds](odds.html).
 
 ## Withdrawal and refunds
 

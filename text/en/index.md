@@ -36,7 +36,7 @@ Choose the spells you take along, step through the gate and clear room after roo
 
 ### Is Silent Dungeon: Infinity Magic free?
 
-Yes, it is free to play. Gems, a monthly card and a starter pack can be bought. Chests, spell draws and fusions are random, and the chance of each tier is shown before you pay. Every stage can be won without a spell of tier SS.
+Yes, it is free to play. Gems, a monthly card and a starter pack can be bought. Chests, spell draws and fusions are random, and the chance of each tier is shown before you pay: see [all odds](odds.html). Every stage can be won without a spell of tier SS.
 
 ### Are there ads?
 

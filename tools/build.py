@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the pages from text/<language>/<page>.md: one look, three languages. Run: python3 -I tools/build.py"""
+"""Writes the pages from text/<language>/<page>.md: one look, three languages. Run: python3 -I tools/build.py
+The page of the odds is written by tools/odds.py first; here it is only compared with the game."""
 import html
 import json
 import re
+import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -16,6 +19,7 @@ PAGES = {
     "index": {"en": "The game", "ja": "ゲーム紹介"},
     "fusion": {"en": "Spell fusion", "ja": "魔法の融合"},
     "heroes": {"en": "Heroes", "ja": "ヒーロー"},
+    "odds": {"en": "Odds", "ja": "確率一覧", "ko": "확률형 아이템 확률"},
     "support": {"en": "Support", "ja": "サポート", "ko": "지원"},
     "privacy": {"en": "Privacy policy", "ja": "プライバシーポリシー", "ko": "개인정보 처리방침"},
     "terms": {"en": "Terms of use", "ja": "利用規約", "ko": "이용약관"},
@@ -25,6 +29,7 @@ TITLES = {
     "index": {"en": f"{GAME} – action roguelike RPG where you fuse spells", "ja": f"{GAME}｜魔法を融合するアクションローグライクRPG"},
     "fusion": {"en": f"How spell fusion works · {GAME}", "ja": f"魔法の融合のしくみ · {GAME}"},
     "heroes": {"en": f"All nine heroes, elements and weapons · {GAME}", "ja": f"九人のヒーローの属性と武器 · {GAME}"},
+    "odds": {"en": f"Odds of chests, draws and fusion · {GAME}", "ja": f"宝箱・ガチャ・融合の確率 · {GAME}", "ko": f"확률형 아이템 확률 정보 · {GAME}"},
 }
 SAYS = {
     "soon": {"en": "In final testing. It comes to the App Store and Google Play.", "ja": "現在、最終テスト中です。App StoreとGoogle Playで配信予定です。"},
@@ -199,6 +204,8 @@ def llms():
     (ROOT / "llms.txt").write_text(f"{head}\n\n> {summary(read('en', 'index'))}\n\n## Pages\n\n{pages}\n\n## About the game\n\n{rest.split(chr(10) * 2, 2)[2]}", encoding="utf-8")
 
 
+if subprocess.run([sys.executable, "-I", str(ROOT / "tools/odds.py"), "--check"]).returncode:
+    sys.exit("Nothing was written")
 for language, (folder, _) in LANGUAGES.items():
     for page, names in PAGES.items():
         if language in names:

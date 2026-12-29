@@ -14,10 +14,10 @@ Two of the same spell in the same tier always succeed: 100%, one tier up. No cha
 
 ## Two different spells
 
-- The chance stands on the screen before you fuse.
+- The chance stands on the screen before you fuse. [All chances in one table](odds.html)
 - If it fails you lose one of the two spells, and from some tiers on there is a chance to lose both. The screen says so.
 - A protecting charm keeps both spells when a fusion fails. A lucky charm raises the chance.
-- When a fusion fails, 80% of its gold comes back.
+- When a fusion fails, all of its gold comes back.
 - Failures between spells of the same tier add up: after a number of tries, which the screen shows, the next one is certain.
 
 ## Spells nobody has seen

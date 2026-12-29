@@ -7,6 +7,7 @@
 - [The game](https://congminh090800.github.io/silent-dungeon-site/): Silent Dungeon: Infinity Magic is a single-player action roguelike RPG for iPhone, iPad and Android in which you fuse two spells into a new one, even one no player has ever cast.
 - [Spell fusion](https://congminh090800.github.io/silent-dungeon-site/fusion.html): In Silent Dungeon: Infinity Magic, two spells of the same tier that are the same always fuse into a spell one tier higher. Two different spells can fail, and the chance is shown before you fuse.
 - [Heroes](https://congminh090800.github.io/silent-dungeon-site/heroes.html): Silent Dungeon: Infinity Magic has nine heroes. Each fights with a weapon, an element and a way to dodge of their own; Nyx is there from the start, free of charge.
+- [Odds](https://congminh090800.github.io/silent-dungeon-site/odds.html): These are the chances of the random items in Silent Dungeon: Infinity Magic: chests, the lucky draw, the starter pack and spell fusion.
 - [Support](https://congminh090800.github.io/silent-dungeon-site/support.html): Support of the game
 - [Privacy policy](https://congminh090800.github.io/silent-dungeon-site/privacy.html): Privacy policy of the game
 - [Terms of use](https://congminh090800.github.io/silent-dungeon-site/terms.html): Terms of use of the game
@@ -38,7 +39,7 @@ Choose the spells you take along, step through the gate and clear room after roo
 
 #### Is Silent Dungeon: Infinity Magic free?
 
-Yes, it is free to play. Gems, a monthly card and a starter pack can be bought. Chests, spell draws and fusions are random, and the chance of each tier is shown before you pay. Every stage can be won without a spell of tier SS.
+Yes, it is free to play. Gems, a monthly card and a starter pack can be bought. Chests, spell draws and fusions are random, and the chance of each tier is shown before you pay: see [all odds](https://congminh090800.github.io/silent-dungeon-site/odds.html). Every stage can be won without a spell of tier SS.
 
 #### Are there ads?
 
