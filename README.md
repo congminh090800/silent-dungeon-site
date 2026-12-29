@@ -1,5 +1,8 @@
-# Silent Dungeon: support, privacy and terms
+# Silent Dungeon: the game's site, support, privacy and terms
 
-The public pages of the game, served by GitHub Pages. Words are in `text/<language>/`; run `python3 -I tools/build.py` and commit what it writes.
+The public pages of the game, served by GitHub Pages. Words are in `text/<language>/`, pictures in `assets/shots/` (the approved ones of the stores); run `python3 -I tools/build.py` and commit what it writes, `sitemap.xml` and `llms.txt` (for agents) too.
 
-The app opens `privacy.html`; both stores link to `privacy.html`, `index.html` (support) and `delete-account.html`. Change them when the game or its server treats data differently.
+- `index.html`, `fusion.html` and `heroes.html` are there to be found: the first paragraph of each, in bold, is what search engines and agents quote. They say only what is true of the game: change them when its rules change.
+- Once the game is out, put the addresses of the store pages into `STORES` in `tools/build.py`.
+- `robots.txt` and `app-ads.txt` count only at the root of the address: [congminh090800.github.io](https://github.com/congminh090800/congminh090800.github.io), which names this `sitemap.xml`.
+- The app opens `privacy.html`; both stores link to `privacy.html`, `support.html` and `delete-account.html`. Change them when the game or its server treats data differently.
