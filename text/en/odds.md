@@ -93,12 +93,12 @@ The event's own things:
 
 | Tier | Chance of the tier | Each spell, before clothes open | Each spell, after | Each piece of clothing, after |
 | --- | --- | --- | --- | --- |
-| E | 51% | 2.833% | 2.125% | 0.5312% |
-| D | 31% | 1.722% | 1.292% | 0.3229% |
-| C | 14.6% | 0.8111% | 0.6083% | 0.1521% |
-| B | 3% | 0.1667% | 0.125% | 0.03125% |
-| A | 0.3% | 0.01667% | 0.0125% | 0.003125% |
-| S | 0.1% | 0.005556% | 0.004167% | 0.001042% |
+| E | 51% | 2.04% | 1.53% | 0.5312% |
+| D | 31% | 1.24% | 0.93% | 0.3229% |
+| C | 14.6% | 0.584% | 0.438% | 0.1521% |
+| B | 3% | 0.12% | 0.09% | 0.03125% |
+| A | 0.3% | 0.012% | 0.009% | 0.003125% |
+| S | 0.1% | 0.004% | 0.003% | 0.001042% |
 
 - **Guarantee A:** at the latest the 100th draw since your last spell of tier A or better brings a spell of tier A or better.
 - **Guarantee S:** at the latest the 600th draw since your last spell of tier S brings a spell of tier S.
@@ -112,8 +112,8 @@ Beside its fixed contents it holds one random spell. It can be bought once.
 
 | Tier | Chance of the tier | Chance of each spell |
 | --- | --- | --- |
-| A | 95% | 5.278% |
-| S | 5% | 0.2778% |
+| A | 95% | 3.8% |
+| S | 5% | 0.2% |
 
 ## Spell fusion
 
@@ -121,17 +121,16 @@ Two spells become one. The chance stands on the screen before you fuse.
 
 ### Pairs that never fail
 
-Two of the same spell in the same tier always succeed.
+Two of the same spell up to tier A always succeed. Two of the same S do not: see “Two of the same S” below.
 
 | Put in | Comes out | Success | Gold |
 | --- | --- | --- | --- |
 | The same E spell twice | D | 100% | 20 |
 | The same D spell twice | C | 100% | 100 |
 | The same C spell twice | B | 100% | 900 |
-| The same B spell twice | A | 100% | 30,000 |
-| The same A spell twice | S | 100% | 50,000 |
-| Two different S spells | S | 100% | 50,000 |
-| The same S spell twice + Rainbow prism | SS | 100% | 50,000 |
+| The same B spell twice | A | 100% | 15,000 |
+| The same A spell twice | S | 100% | 30,000 |
+| Two different S spells | S | 100% | 30,000 |
 
 ### Two different spells
 
@@ -145,15 +144,15 @@ The tables show the chances without charms, and for the first try. The three res
 | C + C | B | 60% | 40% | 0% | +8% | 900 |
 | C + D | B | 42% | 52.2% | 5.8% | +5.6% | 900 |
 | C + E | B | 24% | 57% | 19% | +3.2% | 900 |
-| B + B | A | 25% | 63.75% | 11.25% | +5% | 30,000 |
-| B + C | A | 17.5% | 61.88% | 20.62% | +3.5% | 30,000 |
-| B + D | A | 10% | 54% | 36% | +2% | 30,000 |
-| B + E | A | 5% | 42.75% | 52.25% | +1% | 30,000 |
-| A + A | S | 15% | 63.75% | 21.25% | +3% | 50,000 |
-| A + B | S | 10.5% | 58.18% | 31.32% | +2.1% | 50,000 |
-| A + C | S | 6% | 47% | 47% | +1.2% | 50,000 |
-| A + D | S | 3% | 33.95% | 63.05% | +0.6% | 50,000 |
-| A + E | S | 3% | 33.95% | 63.05% | +0.6% | 50,000 |
+| B + B | A | 25% | 63.75% | 11.25% | +5% | 15,000 |
+| B + C | A | 17.5% | 61.88% | 20.62% | +3.5% | 15,000 |
+| B + D | A | 10% | 54% | 36% | +2% | 15,000 |
+| B + E | A | 5% | 42.75% | 52.25% | +1% | 15,000 |
+| A + A | S | 15% | 63.75% | 21.25% | +3% | 30,000 |
+| A + B | S | 10.5% | 58.18% | 31.32% | +2.1% | 30,000 |
+| A + C | S | 6% | 47% | 47% | +1.2% | 30,000 |
+| A + D | S | 3% | 33.95% | 63.05% | +0.6% | 30,000 |
+| A + E | S | 3% | 33.95% | 63.05% | +0.6% | 30,000 |
 
 - **What a failure takes:** one spell or both, as in the table. If one is lost it is the one of the lower tier, and between equal tiers the one put in second. All of the gold comes back. Charms are used up.
 - **On the fusion screen** the chance to lose both is a share of the failures. For B + B it says 15%, which is 11.25% of all tries, as in the table.
@@ -170,12 +169,21 @@ When two different spells of the same tier fail, the next try in that tier has a
 | C + C | try 5 | 60%, 70%, 80%, 90%, 100% |
 | B + B | try 13 | 25%, 31%, 37%, 43%, 49%, 55%, 61%, 67%, 73%, 79%, 85%, 91%, 100% |
 | A + A | try 18 | 15%, 20%, 25%, 30%, 35%, 40%, 45%, 50%, 55%, 60%, 65%, 70%, 75%, 80%, 85%, 90%, 95%, 100% |
+| S + S, the same spell | try 17 | 20%, 25%, 30%, 35%, 40%, 45%, 50%, 55%, 60%, 65%, 70%, 75%, 80%, 85%, 90%, 95%, 100% |
+
+### Two of the same S
+
+Two of the same S spell, a rainbow prism and 30,000 gold can become a spell of tier SS, made by AI for you alone. The chance is 20% at the first try. Each failure adds 5% to the next, and try 17 is certain. The count goes back to zero after a success.
+
+- **What a failure takes:** one of the two spells. The gold and the prism stay.
+- **Charms** cannot be used.
+- **Once it has succeeded** the spell only has to be made. If that cannot be done at once, you keep the spells, the gold and the prism, and the next try is certain.
 
 ### Which spell comes out
 
-After a success you see 3 spells of the tier reached and pick one. There are 18 spells in each tier, listed below, and the two put in are never among the cards.
+After a success you see 3 spells of the tier reached and pick one. There are 25 spells in each tier, listed below, and the two put in are never among the cards.
 
-The cards are drawn one after the other. Each spell has a weight: 1 to begin with, and for each of the two spells put in, 6 more for the same element, 4 more for the same form and 3 more if they share an effect. The chance of a spell is its weight divided by the weights of all that can still be drawn. No more than 1 of the cards is a spell that does no damage, as long as others are left. Two different S spells bring one of the 16 other S spells by the same rule.
+The cards are drawn one after the other. Each spell has a weight: 1 to begin with, and for each of the two spells put in, 6 more for the same element, 4 more for the same form and 3 more if they share an effect. The chance of a spell is its weight divided by the weights of all that can still be drawn. No more than 1 of the cards is a spell that does no damage, as long as others are left. Two different S spells bring one of the 23 other S spells by the same rule.
 
 ### New spells made by AI
 
@@ -185,8 +193,6 @@ A fusion that succeeds can lay a new spell on the table as one of the 3 cards. T
 - **New release you lack:** a spell that another player found in the last 60 days. The chance is what is left of the 5%. Each such spell of that tier which you do not own is equally likely. If there is none, the chance is 0%.
 
 What a never seen spell does cannot be listed beforehand, because it does not exist yet. Its tier is always the tier reached. If it cannot be made, you get a known spell to pick instead.
-
-Two of the same S spell and a rainbow prism always become a spell of tier SS, made by AI for you alone. If it cannot be made, you keep the spells, the gold and the prism.
 
 ## Fusing weapons, clothes and pets
 
@@ -261,12 +267,12 @@ A weapon exists from the tier named here up to S. Those from A and S are the rar
 
 | Tier | Spells |
 | --- | --- |
-| E | Fireball, Spark, Burning Dash, Warm Hearth, Ice Shard, Water Jet, Frost Trap, Soak, Purify, Stone Throw, Sand Blast, Rock Wall, Returning Blade, Magic Missile, Shadow Blade, Smoke Veil, Hex, Ember Edge |
-| D | Fire Mine, Flash, Blink, Cold Breath, Slick, Bubble, Spring of Renewal, Glacial Step, Spike Line, Steel Spring, Earth Blessing, Stampede, Second Wind, Shadow Step, Hush, Soul Link, Leech, Ball Lightning |
-| C | Jolt, Chain Lightning, Dragon Breath, Flame Wall, Static Trap, Ice Wall, Mist, Riptide, Quicksand, Buried Mine, Root Grasp, Dark Beam, Deflect, Barrier, Shadow Cloak, War Banner, Time Warp, Rolling Boulder |
-| B | Snow Blind, Stone Skin, Shadow Swap, Ignition Mark, Storm Orbit, Fire Spirit, Discharge, Ice Armor, Numbing Field, Whirlpool, Drown, Crush, Golem, Magnet, Dispel, Fear, Phase Shift, Ice Splinter |
-| A | Black Hole, Water Clone, Phoenix Feather, Thunderbolt, Tesla Totem, Backdraft, Deep Freeze, Blood Drain, Frozen Twin, Healing Rain, Frost Ward, Magma Orbit, Taunting Totem, Stone Orbit, Seed of Life, Puppet, Fourth Toll, Blight Seeds |
-| S | Mirror Image, Meteor, Blood Pyre, Overcharge, Thunder Lance, Lightning Echo, Blizzard, Shatter, Ice Block, Tidal Wave, Battle Fever, Earthquake, Sandstorm, Last Stand, Eruption, Void Rift, Riposte, Blood Cord |
+| E | Fireball, Spark, Burning Dash, Warm Hearth, Ice Shard, Water Jet, Frost Trap, Soak, Purify, Stone Throw, Sand Blast, Rock Wall, Returning Blade, Magic Missile, Shadow Blade, Smoke Veil, Hex, Ember Edge, Firecracker, Snowball, Dust Kick, Ricochet, Fume Imp, Night Bat, Ghost Chain |
+| D | Fire Mine, Flash, Blink, Cold Breath, Slick, Bubble, Spring of Renewal, Glacial Step, Spike Line, Steel Spring, Earth Blessing, Stampede, Second Wind, Shadow Step, Hush, Soul Link, Leech, Ball Lightning, Live Wire, Powder Keg, Rimed Edge, Clay Idol, Fright Box, Grudge, Dark Knot |
+| C | Jolt, Chain Lightning, Dragon Breath, Flame Wall, Static Trap, Ice Wall, Mist, Riptide, Quicksand, Buried Mine, Root Grasp, Dark Beam, Deflect, Barrier, Shadow Cloak, War Banner, Time Warp, Rolling Boulder, Charged Edge, Blood Price, Snow Double, Popping Bubbles, Mudling, Shrapnel, Parting Gift |
+| B | Snow Blind, Stone Skin, Shadow Swap, Ignition Mark, Storm Orbit, Fire Spirit, Discharge, Ice Armor, Numbing Field, Whirlpool, Drown, Crush, Golem, Magnet, Dispel, Fear, Phase Shift, Ice Splinter, Wildfire, Lightning Cable, Blast Curtain, Earth's Rebuke, Molten Footing, Gravestone, Grave Flies |
+| A | Black Hole, Water Clone, Phoenix Feather, Thunderbolt, Tesla Totem, Backdraft, Deep Freeze, Blood Drain, Frozen Twin, Healing Rain, Frost Ward, Magma Orbit, Taunting Totem, Stone Orbit, Seed of Life, Puppet, Fourth Toll, Blight Seeds, Cluster Shell, Storm Trophy, Anchor Throw, Hydra Spit, Eclipse, Laughing Skull, Wall of Sorrow |
+| S | Mirror Image, Meteor, Blood Pyre, Overcharge, Thunder Lance, Lightning Echo, Blizzard, Shatter, Ice Block, Tidal Wave, Battle Fever, Earthquake, Sandstorm, Last Stand, Eruption, Void Rift, Riposte, Blood Cord, Firebird, Winter Waltz, Runaway Gear, Titan Step, Shadow Duet, Scapegoat, Banshee |
 
 ## Not on this page
 
@@ -274,6 +280,7 @@ What foes and bosses leave in a stage is shown in the game, on the screen of tha
 
 ## Changes
 
+- **30 December 2026:** 42 new spells: there are now 25 in each tier instead of 18, so each single spell is a little rarer. Two of the same S spell no longer always become an SS: the chance starts at 20% and grows by 5% with each failure. Fusion costs less: 15,000 gold for tier B, 30,000 for A, S and SS (before: 30,000 and 50,000). All other chances are as before.
 - **30 December 2026:** First version of this page. New in fusion: when it fails, all of the gold comes back (before: 80%), and it costs 30,000 gold for tier B and 50,000 for A and S (before: 60,000 and 90,000). No chance has changed.
 
 [Terms of use](terms.html) · [Support](support.html)

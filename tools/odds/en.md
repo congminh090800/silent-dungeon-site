@@ -89,7 +89,7 @@ Two spells become one. The chance stands on the screen before you fuse.
 
 ### Pairs that never fail
 
-Two of the same spell in the same tier always succeed.
+Two of the same spell up to tier A always succeed. Two of the same S do not: see “Two of the same S” below.
 
 {table_sure}
 
@@ -110,6 +110,14 @@ When two different spells of the same tier fail, the next try in that tier has a
 
 {table_tries}
 
+### Two of the same S
+
+Two of the same S spell, a rainbow prism and {ss_gold} gold can become a spell of tier SS, made by AI for you alone. The chance is {ss_start} at the first try. Each failure adds {ss_more} to the next, and try {ss_sure} is certain. The count goes back to zero after a success.
+
+- **What a failure takes:** one of the two spells. The gold and the prism stay.
+- **Charms** cannot be used.
+- **Once it has succeeded** the spell only has to be made. If that cannot be done at once, you keep the spells, the gold and the prism, and the next try is certain.
+
 ### Which spell comes out
 
 After a success you see {cards} spells of the tier reached and pick one. There are {per_tier} spells in each tier, listed below, and the two put in are never among the cards.
@@ -124,8 +132,6 @@ A fusion that succeeds can lay a new spell on the table as one of the {cards} ca
 - **New release you lack:** a spell that another player found in the last {new_days} days. The chance is what is left of the {new}. Each such spell of that tier which you do not own is equally likely. If there is none, the chance is 0%.
 
 What a never seen spell does cannot be listed beforehand, because it does not exist yet. Its tier is always the tier reached. If it cannot be made, you get a known spell to pick instead.
-
-Two of the same S spell and a rainbow prism always become a spell of tier SS, made by AI for you alone. If it cannot be made, you keep the spells, the gold and the prism.
 
 ## Fusing weapons, clothes and pets
 

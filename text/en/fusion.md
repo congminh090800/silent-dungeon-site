@@ -1,6 +1,6 @@
 # How spell fusion works
 
-**In Silent Dungeon: Infinity Magic, two spells of the same tier that are the same always fuse into a spell one tier higher. Two different spells can fail, and the chance is shown before you fuse.** This page explains the rules, so that you never lose a spell by surprise.
+**In Silent Dungeon: Infinity Magic, two spells up to tier A that are the same always fuse into a spell one tier higher. Two different spells can fail, and the chance is shown before you fuse.** This page explains the rules, so that you never lose a spell by surprise.
 
 ![Fuse spells and discover ones nobody has seen](spells)
 
@@ -10,7 +10,7 @@ Spells come in seven tiers: E, D, C, B, A, S and SS. A higher tier hits harder a
 
 ## Two of the same
 
-Two of the same spell in the same tier always succeed: 100%, one tier up. No charm is needed.
+Two of the same spell, up to tier A, always succeed: 100%, one tier up. No charm is needed.
 
 ## Two different spells
 
@@ -28,7 +28,7 @@ A fusion of different spells can bring out one that no player has ever cast. It 
 
 ![Yours alone. No other player can own it](unique)
 
-Two of the same spell of tier S and a rainbow prism become one spell of tier SS. It is made for you: no other player can own it. No stage needs one.
+Two of the same spell of tier S and a rainbow prism can become one spell of tier SS. This one can fail: the chance is small, grows with each failure and is shown before you fuse. A failure takes one of the two spells. What comes out is made for you: no other player can own it. No stage needs one.
 
 ## Tips for the start
 

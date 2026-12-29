@@ -9,7 +9,7 @@
 ## What makes it different
 
 - **Spells without end.** Put two spells into the cauldron and a third comes out. Some come from the game's book of spells, some are made for the first time in your cauldron. [How spell fusion works](fusion.html)
-- **A spell only you own.** Two spells of tier S that are the same become one of tier SS: an attack made for you, which no other player will ever get.
+- **A spell only you own.** Two spells of tier S that are the same can become one of tier SS: an attack made for you, which no other player will ever get.
 - **Every attack can be dodged.** Foes show what they are about to do. Rolling gives no moment of safety, so where you stand decides, not what you paid.
 - **Heroes that play differently.** Swords, bows, fans, wands: each hero has a weapon, an element and a way to dodge of their own. [Meet the heroes](heroes.html)
 - **Fifteen lands**, from a swamp of giant mushrooms to the hall of a silent throne, each with foes, traps and a lord of its own.
@@ -24,7 +24,7 @@ Choose the spells you take along, step through the gate and clear room after roo
 
 ## Between the runs
 
-- Fuse spells, weapons and clothes; two of the same always succeed.
+- Fuse spells, weapons and clothes; up to tier A, two of the same always succeed.
 - Raise a pet that fights beside you and changes shape as it grows.
 - Grow spells from seeds in the garden.
 - Duel copies of other players' heroes in the arena.

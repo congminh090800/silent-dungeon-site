@@ -38,8 +38,8 @@ CSHARP = {
     "Progress/Progress.cs": ["Library.Where(spell => spell.Tier == tier).ToArray(); return fitting[random.Index(fitting.Length)];", "Satchel.Use(Goods.LuckCharm, charms.Luck)"],
     "Dungeon/StageThings.cs": ["won.IsLastOfChapter ? ChestKind.Purple : ChestKind.Blue, won.Chapter >= ChestsDoubleFrom ? 2 : 1"],
     "Collection/SpellBag.cs": ["second.Tier > first.Tier ? first : second"],
-    "Fusion/FusionRules.cs": ["if (from == Tier.S) return new FusionOdds(from, first.IsSameAs(second) ? Tier.SS : Tier.S, 1, 0, 1, false);",
-                              "if (first.IsSameAs(second)) return new FusionOdds(from, to, 1, 0, 1, false);", "outcome == FusionOutcome.Success ? 0 : price;",
+    "Fusion/FusionRules.cs": ["if (from == Tier.S && !isUnique) return new FusionOdds(from, Tier.S, 1, 0, 1, false);", "MakesUnique(Spell first, Spell second) => first.Tier == Tier.S && first.IsSameAs(second);",
+                              "if (first.IsSameAs(second) && (!isUnique || progress.HasRisen)) return new FusionOdds(from, to, 1, 0, 1, false);", "outcome == FusionOutcome.Success ? 0 : price;",
                               "(step.Start + step.PerFailure * failures + LuckBonus[(int)from] * charms.Luck) * GapChance[gap]", "charms.Protects ? 0 : step.LoseBoth + GapLoseBoth[gap]",
                               "var failures = gap == 0 ? progress.Failures(from) : 0;", "gap == 0 ? Math.Max(1, step.CertainAt - failures) : 0"],
     "Fusion/FusionChoices.cs": ["UnrelatedWeight + Likeness(spell, first) + Likeness(spell, second)", "odds.Releases[random.Index(odds.Releases.Count)]",
@@ -48,8 +48,8 @@ CSHARP = {
 }
 TYPESCRIPT = {
     "rewards.ts": ['openChest(save, "Purple", random))', "openChest(save, kind, random, true)", 'openChest(save, "Blue", random))', 'openChest(save, "Common", random)', 'chest === "Purple" ? keepSure(save, rolled) : rolled'],
-    "fusion.ts": ['if (outcome !== "Success") save.gold += price;', "rank(second.tier) > rank(first.tier) ? first : second", 'return { from, to: "S", success: 1, loseBoth: 0, savesFailures: false };',
-                  "if (same(first, second)) return { from, to, success: 1, loseBoth: 0, savesFailures: false };"],
+    "fusion.ts": ['if (outcome !== "Success") save.gold += price;', "rank(second.tier) > rank(first.tier) ? first : second", 'if (from === "S" && !isTwin) return { from, to: "S", success: 1, loseBoth: 0, savesFailures: false };',
+                  'if (isTwin && from !== "S") return { from, to, success: 1, loseBoth: 0, savesFailures: false };', "else removeSpell(save, parent);"],
     "weapons.ts": ['kind.event === ofEvent && (withRare || rank(kind.base) < rank("A"))'],
     "../store/news.ts": ["const MOST_A_MONTH = 2 * A_MONTH;", "A_MONTH / TIERS_REACHED.length / expected", ">= MOST_A_MONTH) return {};"],
 }
@@ -201,7 +201,7 @@ def read_facts():
             must(here == there, f"The game and the server do not agree about {name}: {differ}")
     for name, odds in [*rules["chest"].items(), ("draw", rules["draw"]), ("starter", rules["starter"])] + [(name, one[name]) for one in data["events"] for name in ("prizes", "weapons", "gear")]:
         must(sum(odds) == 100, f"The odds of {name} do not add up")
-    must(len(rules["steps"]) == 5 and len(rules["gap_chance"]) == 4, "The table of fusion has another shape")
+    must(len(rules["steps"]) == 6 and len(rules["gap_chance"]) == 4, "The table of fusion has another shape")
     must([one["id"] for one in data["events"]] == ["new_year"], "The page is written for one event: new_year")
     must([bundle[2] for bundle in data["events"][0]["bundles"]] == [None, "A", "S"], "The page is written for a promise of A and one of S")
     must(not rules.keys() & data.keys(), "Two facts have one name")
@@ -326,14 +326,13 @@ class Page:
         same = lambda tier: self.say(f"The same {tier} spell twice", f"同じ{tier}の呪文2つ", f"같은 {tier}등급 주문 2개")
         rows = [[same(tier), after, "100%", amount(gold)] for tier, after, gold in zip(TIERS, TIERS[1:], self.facts["gold"])]
         rows.append([self.say("Two different S spells", "違うSの呪文2つ", "서로 다른 S등급 주문 2개"), "S", "100%", amount(self.facts["gold"][5])])
-        rows.append([f"{same('S')} + {self.name('goods.prism')}", "SS", "100%", amount(self.facts["gold"][6])])
         return table(head, rows)
 
     def pairs(self):
         head = [self.say("Spells", "呪文", "주문"), self.say("Comes out", "結果", "결과"), self.say("Success", "成功", "성공"), self.say("Failure, one spell lost", "失敗・1つ失う", "실패·1개 소실"),
                 self.say("Failure, both lost", "失敗・両方失う", "실패·2개 모두 소실"), self.say("One lucky charm adds", "幸運のお守り1個の効果", "행운 부적 1개당"), self.name("shop.gold")]
         rows = []
-        for at, (start, _, _, both) in enumerate(self.facts["steps"]):
+        for at, (start, _, _, both) in enumerate(self.facts["steps"][:5]):
             for other in range(at, -1, -1):
                 gap = min(at - other, len(self.facts["gap_chance"]) - 1)
                 success = start * self.facts["gap_chance"][gap] * 100
@@ -349,7 +348,7 @@ class Page:
             if certain > 1:
                 chances = [start + more * failures for failures in range(int(certain) - 1)]
                 must(max(chances) < 1, f"{tier}: certain before the promise")
-                rows.append([f"{tier} + {tier}", self.say(f"try {certain}", f"{certain}回目", f"{certain}회"), self.join(percent(chance * 100) for chance in [*chances, 1])])
+                rows.append([f"{tier} + {tier}" if tier != "S" else self.say("S + S, the same spell", "S + S（同じ呪文）", "S + S(같은 주문)"), self.say(f"try {certain}", f"{certain}回目", f"{certain}회"), self.join(percent(chance * 100) for chance in [*chances, 1])])
         return table(head, rows)
 
     def weapon_list(self):
@@ -387,6 +386,7 @@ class Page:
             "event_weapons": self.join(f"{self.name(f'weapon.{one}')} ({self.name(f'hero.{hero}')})" for one, hero, _, of in facts["weapons"] if of == event["id"]),
             "event_clothes": self.join(self.name(f"gear.{one}") for one, of in facts["clothes"] if of == event["id"]), "event_pet": self.join(self.name(f"gear.{one}") for one, of in facts["pets"] if of == event["id"]),
             "both_shown": percent(100 * facts["steps"][3][3]), "both_whole": percent(100 * (1 - facts["steps"][3][0]) * facts["steps"][3][3]), "most_luck": facts["most_luck"], "cards": facts["cards"][0], "aids": facts["cards"][1], "per_tier": per_tier, "s_left": per_tier - 2,
+            "ss_start": percent(100 * facts["steps"][5][0]), "ss_more": percent(100 * facts["steps"][5][1]), "ss_sure": facts["steps"][5][2], "ss_gold": amount(facts["gold"][6]),
             "weight": facts["weights"][0], "weight_element": facts["weights"][1], "weight_form": facts["weights"][2], "weight_effect": facts["weights"][3],
             "new": percent(100 * facts["new"][0]), "new_month": facts["new"][1], "new_most": 2 * facts["new"][1], "new_days": facts["new"][2], "new_share": amount_of(facts["new"][1] / 5),
         }
