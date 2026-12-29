@@ -10,13 +10,14 @@ You play without a name, an email address or a password. We do not know who you 
 - **A record of changes:** what was won, spent and bought, so that nothing is lost or counted twice.
 - **Purchases:** the store's transaction number, the product and the time. We never see your name, card or address.
 - **What you write to us** in the game's message form.
+- **A key of your phone:** your phone makes it for this game only, with App Attest (Apple) or the key store of Android. It shows that results come from the real game and not from a script. It is not the number of your device and says nothing about you.
 - **Your internet address** is used for a moment to stop abuse. We do not store it with your account.
 
 The leaderboards and the arena show other players your made-up name, your hero, its equipment and your score.
 
 ## Usage statistics
 
-Our server counts how the game is played (for example which stage was won, with which hero), with the country, the platform, the language and the app version. The account appears only as a scrambled number, without a profile. The service is PostHog, in the United States. You can turn this off at any time: Settings, "Sharing anonymous play data".
+Our server counts how the game is played (for example which stage was won, with which hero), with the country, the platform, the language and the app version. The account appears only as a scrambled number, without a profile. The service is PostHog, in the United States. In the European Economic Area, the United Kingdom and Switzerland nothing is counted until you turn it on. Everywhere you can turn it off at any time: Settings, "Sharing anonymous play data".
 
 ## Ads
 
@@ -24,7 +25,7 @@ Ads appear only when you choose to watch one for a reward. They come from Google
 
 ## Spells made by AI
 
-Some new spells and their pictures are made by AI (Anthropic, United States). Only game data is sent: the names and kinds of the spells that were fused. Nothing you wrote and nothing that names your account is sent.
+Some new spells and their pictures are made by AI (Anthropic, United States). Only game data is sent: the names and kinds of the spells that were fused. Nothing you wrote and nothing that names your account is sent. Such a spell is marked "Made by AI" on its card, where you can also report it.
 
 ## Notifications
 
@@ -44,7 +45,7 @@ For transfers out of your country we rely on these companies' standard contractu
 
 ## Why we may do this
 
-To provide the game you asked for (contract), to keep it fair and working and to improve it (legitimate interest), and with your consent for ads where the law asks for it.
+To provide the game you asked for (contract), to keep it fair and working and to improve it (legitimate interest), and with your consent for ads and usage statistics where the law asks for it.
 
 ## How long, and how to delete it
 
