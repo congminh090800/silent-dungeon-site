@@ -8,3 +8,4 @@ The public pages of the game, served by GitHub Pages. Words are in `text/<langua
 - `robots.txt` and `app-ads.txt` count only at the root of the address: [congminh090800.github.io](https://github.com/congminh090800/congminh090800.github.io), which names this `sitemap.xml`.
 - The app opens `privacy.html`; both stores link to `privacy.html`, `support.html` and `delete-account.html`. Change them when the game or its server treats data differently.
 - `googleb4a9cad1407bba2f.html` proves to Search Console (account congminh090800) that these pages are ours: keep it. Practice Note has its own property, under another account.
+- `ee044dc8db53ea66b309aa3ecfe0a3c9.txt` is the public key of IndexNow, which tells Bing and others of changed pages without an account; after changing pages: `python3 -I tools/tell_bing.py`.
