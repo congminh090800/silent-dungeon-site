@@ -7,3 +7,4 @@ The public pages of the game, served by GitHub Pages. Words are in `text/<langua
 - Once the game is out, put the addresses of the store pages into `STORES` in `tools/build.py`.
 - `robots.txt` and `app-ads.txt` count only at the root of the address: [congminh090800.github.io](https://github.com/congminh090800/congminh090800.github.io), which names this `sitemap.xml`.
 - The app opens `privacy.html`; both stores link to `privacy.html`, `support.html` and `delete-account.html`. Change them when the game or its server treats data differently.
+- `googleb4a9cad1407bba2f.html` proves to Search Console (account congminh090800) that these pages are ours: keep it. Practice Note has its own property, under another account.
