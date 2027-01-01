@@ -34,6 +34,7 @@ TITLES = {
 SAYS = {
     "soon": {"en": "In final testing. It comes to the App Store and Google Play.", "ja": "現在、最終テスト中です。App StoreとGoogle Playで配信予定です。"},
     "out": {"en": "It is out now, on the App Store and Google Play.", "ja": "App StoreとGoogle Playで配信中です。"},
+    "test": {"en": "Android: join the closed test", "ja": "Android：クローズドテストに参加"},
     "apple": {"en": "Get it on the App Store", "ja": "App Storeで入手"},
     "google": {"en": "Get it on Google Play", "ja": "Google Playで入手"},
 }
@@ -69,10 +70,11 @@ def inline(text):
 
 
 def stores(language):
+    """Until Google Play has the game for everybody, its place is taken by the page of the closed test."""
     there = {store: address for store, address in STORES.items() if address}
-    if not there:
-        return f"<p><strong>{SAYS['soon'][language]}</strong></p>"
-    return '<p class="stores">' + " ".join(f'<a href="{address}">{SAYS[store][language]}</a>' for store, address in there.items()) + "</p>"
+    buttons = there if STORES["google"] else there | {"test": f"{HOME}android-test.html"}
+    said = "" if there else f"<p><strong>{SAYS['soon'][language]}</strong></p>\n"
+    return said + '<p class="stores">' + " ".join(f'<a href="{address}">{SAYS[store][language]}</a>' for store, address in buttons.items()) + "</p>"
 
 
 def picture(line, language, up):
@@ -191,6 +193,7 @@ def write(language, folder, page, names):
 
 def sitemap():
     found = [address_of(folder, page) for page, names in PAGES.items() for language, (folder, _) in LANGUAGES.items() if language in names]
+    found += [] if STORES["google"] else [f"{HOME}android-test.html"]
     urls = "\n".join(f"<url><loc>{one}</loc><lastmod>{date.today()}</lastmod></url>" for one in found)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
 
