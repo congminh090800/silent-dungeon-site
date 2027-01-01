@@ -1,6 +1,6 @@
 # The heroes
 
-**Silent Dungeon: Infinity Magic has nine heroes. Each fights with a weapon, an element and a way to dodge of their own; Nyx is there from the start, free of charge.** Any hero can use any spell, and is better with those of their own element. The others are bought with gems, which can be earned by playing; Kuro comes with the starter pack.
+**Silent Dungeon: Infinity Magic has nine heroes. Each fights with a weapon, an element and a way to dodge of their own; Nyx is there from the start, free of charge.** Any hero can use any spell, and is better with those of their own element. The others, Kuro among them, are bought with gems, which can be earned by playing; Kuro comes with the starter pack too.
 
 ![Each with a weapon and moves of their own](heroes)
 
