@@ -14,7 +14,7 @@ LANGUAGES = {"en": ("", "English"), "ja": ("ja/", "日本語"), "ko": ("ko/", "�
 HOME = "https://congminh090800.github.io/silent-dungeon-site/"
 GAME = "Silent Dungeon: Infinity Magic"
 # The addresses of the store pages once the game is out: they bring the buttons, the date in the answers and the facts for search engines.
-STORES = {"apple": None, "google": None}
+STORES = {"apple": "https://apps.apple.com/app/id6852447751", "google": None}
 PAGES = {
     "index": {"en": "The game", "ja": "ゲーム紹介", "ko": "게임 소개"},
     "fusion": {"en": "Spell fusion", "ja": "魔法の融合", "ko": "주문 융합"},
@@ -34,6 +34,7 @@ TITLES = {
 SAYS = {
     "soon": {"en": "In final testing. It comes to the App Store and Google Play.", "ja": "現在、最終テスト中です。App StoreとGoogle Playで配信予定です。", "ko": "현재 최종 테스트 중입니다. App Store와 Google Play에 출시될 예정입니다."},
     "out": {"en": "It is out now, on the App Store and Google Play.", "ja": "App StoreとGoogle Playで配信中です。", "ko": "지금 App Store와 Google Play에서 만나 보세요."},
+    "ios": {"en": "It is out now on the App Store. On Android it is in a closed test you can join.", "ja": "App Storeで配信中です。Androidはクローズドテスト中で、どなたでも参加を申し込めます。", "ko": "지금 App Store에서 만나 보세요. Android는 비공개 테스트 중이며 참여를 신청할 수 있습니다."},
     "test": {"en": "Android: join the closed test", "ja": "Android：クローズドテストに参加", "ko": "Android: 비공개 테스트 참여"},
     "apple": {"en": "Get it on the App Store", "ja": "App Storeで入手", "ko": "App Store에서 받기"},
     "google": {"en": "Get it on Google Play", "ja": "Google Playで入手", "ko": "Google Play에서 받기"},
@@ -67,6 +68,10 @@ def inline(text):
     text = html.escape(text, quote=False)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', text)
+
+
+def how_far():
+    return "out" if STORES["google"] else "ios" if STORES["apple"] else "soon"
 
 
 def stores(language):
@@ -145,7 +150,7 @@ def address_of(folder, page):
 
 def read(language, page):
     text = (ROOT / "text" / language / f"{page}.md").read_text(encoding="utf-8")
-    return text.replace("{release}", SAYS["out" if any(STORES.values()) else "soon"].get(language, ""))
+    return text.replace("{release}", SAYS[how_far()].get(language, ""))
 
 
 def write(language, folder, page, names):
@@ -200,7 +205,7 @@ def sitemap():
 def llms():
     """For agents: what the game is, then the same words as on the pages, without the markup."""
     pages = "\n".join(f"- [{names['en']}]({address_of('', page)}): {summary(read('en', page)) if page in TITLES else f"{names['en']} of the game"}" for page, names in PAGES.items())
-    text = re.sub(r"\n!\[.+?\]\(.+?\)\n", "", read("en", "index").replace("{stores}", SAYS["out" if any(STORES.values()) else "soon"]["en"]))
+    text = re.sub(r"\n!\[.+?\]\(.+?\)\n", "", read("en", "index").replace("{stores}", SAYS[how_far()]["en"]))
     text = re.sub(r"\]\((\w+)\.html\)", rf"]({HOME}\1.html)", text).replace("\n### ", "\n#### ").replace("\n## ", "\n### ")
     head, rest = text.split("\n", 1)
     (ROOT / "llms.txt").write_text(f"{head}\n\n> {summary(read('en', 'index'))}\n\n## Pages\n\n{pages}\n\n## About the game\n\n{rest.split(chr(10) * 2, 2)[2]}", encoding="utf-8")
