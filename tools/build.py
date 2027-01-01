@@ -16,9 +16,9 @@ GAME = "Silent Dungeon: Infinity Magic"
 # The addresses of the store pages once the game is out: they bring the buttons, the date in the answers and the facts for search engines.
 STORES = {"apple": None, "google": None}
 PAGES = {
-    "index": {"en": "The game", "ja": "ゲーム紹介"},
-    "fusion": {"en": "Spell fusion", "ja": "魔法の融合"},
-    "heroes": {"en": "Heroes", "ja": "ヒーロー"},
+    "index": {"en": "The game", "ja": "ゲーム紹介", "ko": "게임 소개"},
+    "fusion": {"en": "Spell fusion", "ja": "魔法の融合", "ko": "주문 융합"},
+    "heroes": {"en": "Heroes", "ja": "ヒーロー", "ko": "영웅"},
     "odds": {"en": "Odds", "ja": "確率一覧", "ko": "확률형 아이템 확률"},
     "support": {"en": "Support", "ja": "サポート", "ko": "지원"},
     "privacy": {"en": "Privacy policy", "ja": "プライバシーポリシー", "ko": "개인정보 처리방침"},
@@ -26,17 +26,17 @@ PAGES = {
     "delete-account": {"en": "Delete your account", "ja": "アカウント削除", "ko": "계정 삭제"},
 }
 TITLES = {
-    "index": {"en": f"{GAME} – action roguelike RPG where you fuse spells", "ja": f"{GAME}｜魔法を融合するアクションローグライクRPG"},
-    "fusion": {"en": f"How spell fusion works · {GAME}", "ja": f"魔法の融合のしくみ · {GAME}"},
-    "heroes": {"en": f"All nine heroes, elements and weapons · {GAME}", "ja": f"九人のヒーローの属性と武器 · {GAME}"},
+    "index": {"en": f"{GAME} – action roguelike RPG where you fuse spells", "ja": f"{GAME}｜魔法を融合するアクションローグライクRPG", "ko": f"{GAME} – 주문을 융합하는 액션 로그라이크 RPG"},
+    "fusion": {"en": f"How spell fusion works · {GAME}", "ja": f"魔法の融合のしくみ · {GAME}", "ko": f"주문 융합의 원리 · {GAME}"},
+    "heroes": {"en": f"All nine heroes, elements and weapons · {GAME}", "ja": f"九人のヒーローの属性と武器 · {GAME}", "ko": f"영웅 9명의 속성과 무기 · {GAME}"},
     "odds": {"en": f"Odds of chests, draws and fusion · {GAME}", "ja": f"宝箱・ガチャ・融合の確率 · {GAME}", "ko": f"확률형 아이템 확률 정보 · {GAME}"},
 }
 SAYS = {
-    "soon": {"en": "In final testing. It comes to the App Store and Google Play.", "ja": "現在、最終テスト中です。App StoreとGoogle Playで配信予定です。"},
-    "out": {"en": "It is out now, on the App Store and Google Play.", "ja": "App StoreとGoogle Playで配信中です。"},
-    "test": {"en": "Android: join the closed test", "ja": "Android：クローズドテストに参加"},
-    "apple": {"en": "Get it on the App Store", "ja": "App Storeで入手"},
-    "google": {"en": "Get it on Google Play", "ja": "Google Playで入手"},
+    "soon": {"en": "In final testing. It comes to the App Store and Google Play.", "ja": "現在、最終テスト中です。App StoreとGoogle Playで配信予定です。", "ko": "현재 최종 테스트 중입니다. App Store와 Google Play에 출시될 예정입니다."},
+    "out": {"en": "It is out now, on the App Store and Google Play.", "ja": "App StoreとGoogle Playで配信中です。", "ko": "지금 App Store와 Google Play에서 만나 보세요."},
+    "test": {"en": "Android: join the closed test", "ja": "Android：クローズドテストに参加", "ko": "Android: 비공개 테스트 참여"},
+    "apple": {"en": "Get it on the App Store", "ja": "App Storeで入手", "ko": "App Store에서 받기"},
+    "google": {"en": "Get it on Google Play", "ja": "Google Playで入手", "ko": "Google Play에서 받기"},
 }
 STYLE = """
 :root { color-scheme: light dark; --ground: #f6f3ff; --ink: #221c33; --soft: #5c5475; --line: #d9d2ee; --link: #5a34c4; }
@@ -127,7 +127,7 @@ def facts(text, language, address):
         "@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "@id": f"{HOME}#game", "name": GAME, "url": address,
         "description": summary(text), "image": f"{HOME}assets/shots/{language}-cover.jpg", "applicationCategory": "GameApplication",
         "operatingSystem": "iOS 15, iPadOS 15, Android 7.1", "gamePlatform": ["iPhone", "iPad", "Android"], "playMode": "SinglePlayer",
-        "genre": ["Action RPG", "Roguelike", "Dungeon crawler"], "inLanguage": ["en", "ja"], "contentRating": "18+",
+        "genre": ["Action RPG", "Roguelike", "Dungeon crawler"], "inLanguage": list(LANGUAGES), "contentRating": "18+",
         "author": {"@type": "Person", "name": "Minh Le", "url": "https://congminh090800.github.io/"},
     }
     there = [address for address in STORES.values() if address]
@@ -158,7 +158,6 @@ def write(language, folder, page, names):
     same = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{address_of(other, page)}">' for code, other in spoken.items())
     title = TITLES.get(page, {}).get(language, f"{names[language]} · {GAME}")
     about = html.escape(summary(text) if page in TITLES else f"{names[language]} · {GAME}")
-    seen = language if language in PAGES["index"] else "en"
     (ROOT / folder / f"{page}.html").write_text(f"""<!doctype html>
 <html lang="{language}">
 <head>
@@ -174,7 +173,7 @@ def write(language, folder, page, names):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{about}">
 <meta property="og:url" content="{address}">
-<meta property="og:image" content="{HOME}assets/shots/{seen}-cover.jpg">
+<meta property="og:image" content="{HOME}assets/shots/{language}-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/icon.png">
 {facts(text, language, address) if page == "index" else ""}
